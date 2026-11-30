@@ -1,0 +1,628 @@
+[
+  {
+    "id": "p001",
+    "name": "Ahmed El-Sayed",
+    "headline": "Senior GL Accountant at Delta Foods | CMA Holder | Ex-PwC",
+    "current_title": "Senior General Ledger Accountant",
+    "current_company": "Delta Foods",
+    "years_experience": 5,
+    "location": "Cairo, Egypt",
+    "education": "B.Sc. in Accounting, Cairo University (English Section)",
+    "skills": [
+      "Financial Reporting",
+      "SAP S/4HANA",
+      "General Ledger",
+      "IFRS",
+      "Internal Controls",
+      "Account Reconciliation"
+    ],
+    "certifications": [
+      "CMA (Certified Management Accountant)"
+    ],
+    "notable_detail": "Led the financial closing cycle reduction project at Delta Foods, shaving 2 days off month-end closing."
+  },
+  {
+    "id": "p002",
+    "name": "Mariam Farouk",
+    "headline": "Senior Financial Accountant at Juhayna Food Industries | CPA Candidate",
+    "current_title": "Senior Financial Accountant",
+    "current_company": "Juhayna Food Industries",
+    "years_experience": 5,
+    "location": "Giza, Egypt",
+    "education": "B.Com in Accounting, Ain Shams University",
+    "skills": [
+      "Oracle Financials",
+      "Cost Accounting",
+      "Variance Analysis",
+      "Financial Statements",
+      "VAT Compliance"
+    ],
+    "certifications": [
+      "CPA (Passed all 4 parts)"
+    ],
+    "notable_detail": "Supervised standard costing updates across 3 manufacturing lines during the 2023 ERP migration."
+  },
+  {
+    "id": "p003",
+    "name": "Tarek Mansour",
+    "headline": "Senior Accountant at Edita Food Industries | Ex-KPMG Audit",
+    "current_title": "Senior Accountant",
+    "current_company": "Edita Food Industries",
+    "years_experience": 6,
+    "location": "Giza, Egypt",
+    "education": "B.Sc. in Commerce, Helwan University",
+    "skills": [
+      "SAP FICO",
+      "External Audit",
+      "IFRS",
+      "Fixed Assets",
+      "Budgeting & Forecasting"
+    ],
+    "certifications": [
+      "CMA (Certified Management Accountant)",
+      "CertIFR (ACCA)"
+    ],
+    "notable_detail": "Managed external audit requirements for two consecutive fiscal years with zero material deficiencies reported."
+  },
+  {
+    "id": "p004",
+    "name": "Nourhan Abdelaziz",
+    "headline": "Senior Assurance Associate at EY Egypt | Specializing in FMCG & Manufacturing",
+    "current_title": "Senior Assurance Associate",
+    "current_company": "EY",
+    "years_experience": 4,
+    "location": "Cairo, Egypt",
+    "education": "B.Sc. in Accounting, The American University in Cairo (AUC)",
+    "skills": [
+      "IFRS",
+      "US GAAP",
+      "Financial Auditing",
+      "Internal Controls",
+      "SOX Compliance",
+      "SAP ERP"
+    ],
+    "certifications": [
+      "CPA (Certified Public Accountant)"
+    ],
+    "notable_detail": "Acted as audit senior for three major FMCG clients with annual revenues exceeding EGP 1.5B."
+  },
+  {
+    "id": "p005",
+    "name": "Mahmoud Hegazy",
+    "headline": "Senior Cost & Inventory Accountant at Alexandria Mineral Oils Co. (AMOC)",
+    "current_title": "Senior Cost Accountant",
+    "current_company": "Alexandria Mineral Oils Company (AMOC)",
+    "years_experience": 5,
+    "location": "Alexandria, Egypt",
+    "education": "B.Com in Accounting, Alexandria University",
+    "skills": [
+      "Oracle ERP",
+      "Cost Accounting",
+      "Inventory Valuation",
+      "Financial Analysis",
+      "Egyptian Tax Law"
+    ],
+    "certifications": [
+      "CMA (Certified Management Accountant)"
+    ],
+    "notable_detail": "Designed an automated inventory reconciliation model that resolved historical discrepancy rates by 85%."
+  },
+  {
+    "id": "p006",
+    "name": "Dina El-Shazly",
+    "headline": "Senior Financial Reporting Accountant at Commercial International Bank (CIB)",
+    "current_title": "Senior Financial Reporting Accountant",
+    "current_company": "Commercial International Bank (CIB)",
+    "years_experience": 6,
+    "location": "Cairo, Egypt",
+    "education": "B.Sc. in Accounting, Cairo University (English Section)",
+    "skills": [
+      "Financial Reporting",
+      "CBE Regulations",
+      "SAP ERP",
+      "Financial Modeling",
+      "EAS (Egyptian Accounting Standards)"
+    ],
+    "certifications": [
+      "CPA (Certified Public Accountant)"
+    ],
+    "notable_detail": "Coordinated Central Bank of Egypt prudential reporting implementation under IFRS 9 guidelines."
+  },
+  {
+    "id": "p007",
+    "name": "Karim Mostafa",
+    "headline": "Senior Plant Accountant at Delta Foods | SAP Power User",
+    "current_title": "Senior Plant Accountant",
+    "current_company": "Delta Foods",
+    "years_experience": 4,
+    "location": "Cairo, Egypt",
+    "education": "B.Com in Accounting, Ain Shams University",
+    "skills": [
+      "SAP FICO",
+      "Plant Accounting",
+      "Cost Allocation",
+      "WIP Tracking",
+      "Vendor Management"
+    ],
+    "certifications": [
+      "CMA Part 1 Certified"
+    ],
+    "notable_detail": "Recognized with Delta Foods' Q3 Employee Excellence award for streamlining supplier payment reconciliations."
+  },
+  {
+    "id": "p008",
+    "name": "Youssef Radwan",
+    "headline": "Senior General Accountant at PepsiCo Egypt | Ex-Deloitte",
+    "current_title": "Senior General Accountant",
+    "current_company": "PepsiCo",
+    "years_experience": 5,
+    "location": "Cairo, Egypt",
+    "education": "B.Sc. in Accounting, Cairo University",
+    "skills": [
+      "Oracle EBS",
+      "US GAAP",
+      "Month-end Close",
+      "Intercompany Accounting",
+      "Treasury"
+    ],
+    "certifications": [
+      "CPA (Certified Public Accountant)"
+    ],
+    "notable_detail": "Managed the migration of Egyptian intercompany ledger balances into PepsiCo's regional shared service center."
+  },
+  {
+    "id": "p009",
+    "name": "Salma Ezzat",
+    "headline": "General Accountant at Mansour Group",
+    "current_title": "General Accountant",
+    "current_company": "Mansour Group",
+    "years_experience": 4,
+    "location": "Alexandria, Egypt",
+    "education": "B.Com in Accounting, Alexandria University",
+    "skills": [
+      "Microsoft Excel",
+      "Accounts Payable",
+      "Accounts Receivable",
+      "Odoo ERP",
+      "Tax Preparation"
+    ],
+    "certifications": [
+      "Egyptian Tax Authority Authorized Tax Practitioner"
+    ],
+    "notable_detail": "Implemented automated invoice processing in Odoo across two automotive retail branches."
+  },
+  {
+    "id": "p010",
+    "name": "Hany Soliman",
+    "headline": "Accounting Team Lead at Raya Holding",
+    "current_title": "Accounting Team Lead",
+    "current_company": "Raya Holding",
+    "years_experience": 9,
+    "location": "Giza, Egypt",
+    "education": "B.Com in Accounting, Helwan University",
+    "skills": [
+      "General Ledger",
+      "Team Leadership",
+      "SAP ERP",
+      "Financial Accounting",
+      "Cash Flow Management"
+    ],
+    "certifications": [],
+    "notable_detail": "Directly manages a team of 6 junior and mid-level accountants across Raya's logistics subsidiaries."
+  },
+  {
+    "id": "p011",
+    "name": "Reem El-Gohary",
+    "headline": "Financial Planning & Analysis Analyst at Danone Egypt",
+    "current_title": "FP&A Analyst",
+    "current_company": "Danone Egypt",
+    "years_experience": 4,
+    "location": "Cairo, Egypt",
+    "education": "B.A. in Finance, German University in Cairo (GUC)",
+    "skills": [
+      "Financial Modeling",
+      "Budgeting",
+      "Hyperion",
+      "Power BI",
+      "P&L Analysis"
+    ],
+    "certifications": [
+      "FMVA (Financial Modeling & Valuation Analyst)"
+    ],
+    "notable_detail": "Built dynamic revenue dashboards in Power BI utilized weekly by Danone's country executive committee."
+  },
+  {
+    "id": "p012",
+    "name": "Mohamed Nasser",
+    "headline": "Financial Accountant at B.TECH Egypt",
+    "current_title": "Financial Accountant",
+    "current_company": "B.TECH",
+    "years_experience": 3,
+    "location": "Cairo, Egypt",
+    "education": "B.Com in Commerce & Accounting, Helwan University",
+    "skills": [
+      "Oracle Financials",
+      "Bank Reconciliation",
+      "Journal Entries",
+      "VAT Filings",
+      "MS Excel"
+    ],
+    "certifications": [
+      "CertIFR (ACCA Certificate in International Financial Reporting)"
+    ],
+    "notable_detail": "Achieved first place in Helwan University's 2021 Inter-Collegiate Financial Analysis Case Competition."
+  },
+  {
+    "id": "p013",
+    "name": "Omar Fathy",
+    "headline": "Junior Accountant at Al-Nour Trading | Looking for New Opportunities",
+    "current_title": "Junior Accountant",
+    "current_company": "Al-Nour Trading & Contracting",
+    "years_experience": 1,
+    "location": "Assiut, Egypt",
+    "education": "B.Com in Accounting, Assiut University",
+    "skills": [
+      "Data Entry",
+      "Microsoft Excel",
+      "Bookkeeping",
+      "Petty Cash",
+      "Invoicing"
+    ],
+    "certifications": [],
+    "notable_detail": "Volunteered as treasurer for the Egyptian Red Crescent regional branch during university."
+  },
+  {
+    "id": "p014",
+    "name": "Rania Kassem",
+    "headline": "Senior Payroll & Benefits Specialist at Vodafone Intelligent Solutions (_VOIS)",
+    "current_title": "Senior Payroll Specialist",
+    "current_company": "_VOIS",
+    "years_experience": 5,
+    "location": "Giza, Egypt",
+    "education": "B.A. in Business Administration, Misr International University (MIU)",
+    "skills": [
+      "Payroll Processing",
+      "Labor Law Compliance",
+      "Workday",
+      "Compensation & Benefits",
+      "Social Insurance"
+    ],
+    "certifications": [
+      "SHRM-CP"
+    ],
+    "notable_detail": "Processed multi-entity monthly payroll for over 3,200 offshore shared-service employees."
+  },
+  {
+    "id": "p015",
+    "name": "Ziad El-Masry",
+    "headline": "Indirect Tax Consultant at Deloitte Middle East | Ex-Cairo",
+    "current_title": "Indirect Tax Consultant",
+    "current_company": "Deloitte Middle East",
+    "years_experience": 2,
+    "location": "Dubai, United Arab Emirates",
+    "education": "B.Sc. in Commerce, Cairo University",
+    "skills": [
+      "GCC VAT",
+      "Corporate Tax",
+      "Tax Controversy",
+      "Tax Technology"
+    ],
+    "certifications": [
+      "ADIT (Advanced Diploma in International Taxation) - Ongoing"
+    ],
+    "notable_detail": "Relocated from Deloitte Cairo office to Dubai in 2023 to support GCC corporate tax filings."
+  },
+  {
+    "id": "p016",
+    "name": "Ahmed El-Sayed",
+    "headline": "Senior GL Accountant at Delta Foods | CMA Certified | SAP FICO",
+    "current_title": "Senior General Ledger Accountant",
+    "current_company": "Delta Foods",
+    "years_experience": 5,
+    "location": "Cairo, Egypt",
+    "education": "B.Sc. in Accounting, Cairo University (English Section)",
+    "skills": [
+      "Financial Reporting",
+      "SAP FICO",
+      "General Ledger",
+      "Account Reconciliation",
+      "IFRS",
+      "Internal Controls"
+    ],
+    "certifications": [
+      "Certified Management Accountant (CMA)"
+    ],
+    "notable_detail": "Led the migration of intercompany reconciliations from legacy systems to SAP FICO at Delta Foods in Q3 2023."
+  },
+  {
+    "id": "p017",
+    "name": "Nourhan Mostafa",
+    "headline": "Senior Financial Accountant at Juhayna Food Industries | CMA Holder",
+    "current_title": "Senior Financial Accountant",
+    "current_company": "Juhayna Food Industries",
+    "years_experience": 5,
+    "location": "Giza, Egypt",
+    "education": "B.Sc. in Commerce (Major in Accounting), Helwan University",
+    "skills": [
+      "Oracle Financials",
+      "Cost Accounting",
+      "IFRS",
+      "Variance Analysis",
+      "Financial Statements",
+      "VAT Compliance"
+    ],
+    "certifications": [
+      "Certified Management Accountant (CMA)"
+    ],
+    "notable_detail": "Reduced month-end closing cycle by two days through automating journal entry approvals in Oracle."
+  },
+  {
+    "id": "p018",
+    "name": "Mahmoud Hassan",
+    "headline": "Senior Audit & Financial Assurance Accountant at PwC Egypt | CPA",
+    "current_title": "Senior Assurance Associate",
+    "current_company": "PwC Egypt",
+    "years_experience": 6,
+    "location": "Cairo, Egypt",
+    "education": "B.B.A. in Accounting & Finance, Ain Shams University",
+    "skills": [
+      "External Audit",
+      "IFRS",
+      "SAP S/4HANA",
+      "Financial Reporting",
+      "Tax Compliance",
+      "US GAAP"
+    ],
+    "certifications": [
+      "Certified Public Accountant (CPA)"
+    ],
+    "notable_detail": "Managed statutory audit engagements for two major Egyptian FMCG manufacturers with revenues exceeding EGP 1.2B."
+  },
+  {
+    "id": "p019",
+    "name": "Youssef Abdelrahman",
+    "headline": "Senior Plant Accountant at Edita Food Industries | SAP S/4HANA Power User",
+    "current_title": "Senior Plant Accountant",
+    "current_company": "Edita Food Industries",
+    "years_experience": 5,
+    "location": "Giza, Egypt",
+    "education": "B.Sc. in Commerce (Accounting), Cairo University",
+    "skills": [
+      "Cost Allocation",
+      "SAP S/4HANA",
+      "Inventory Valuation",
+      "Standard Costing",
+      "Budgeting",
+      "Fixed Assets"
+    ],
+    "certifications": [
+      "Certified Management Accountant (CMA)"
+    ],
+    "notable_detail": "Implemented a barcode-integrated inventory reconciliation system in the 6th of October manufacturing plant."
+  },
+  {
+    "id": "p020",
+    "name": "Salma Tarek",
+    "headline": "Senior Financial Accountant at Commercial International Bank (CIB) | CPA",
+    "current_title": "Senior Financial Accountant",
+    "current_company": "Commercial International Bank (CIB)",
+    "years_experience": 4,
+    "location": "Cairo, Egypt",
+    "education": "B.Sc. in Accounting, The American University in Cairo (AUC)",
+    "skills": [
+      "Regulatory Reporting",
+      "Oracle ERP Cloud",
+      "EAS & IFRS",
+      "Treasury Accounting",
+      "Financial Analysis"
+    ],
+    "certifications": [
+      "Certified Public Accountant (CPA)"
+    ],
+    "notable_detail": "Prepared Central Bank of Egypt (CBE) quarterly regulatory filings with zero audit discrepancies across two fiscal years."
+  },
+  {
+    "id": "p021",
+    "name": "Kareem Adel",
+    "headline": "Senior Cost Accountant at Delta Foods | CMA | Operations Finance",
+    "current_title": "Senior Cost Accountant",
+    "current_company": "Delta Foods",
+    "years_experience": 6,
+    "location": "Cairo, Egypt",
+    "education": "B.Sc. in Accounting, Ain Shams University (English Section)",
+    "skills": [
+      "Cost Accounting",
+      "SAP ERP",
+      "COGS Analysis",
+      "Bill of Materials (BOM)",
+      "Direct/Indirect Overhead Allocation"
+    ],
+    "certifications": [
+      "Certified Management Accountant (CMA)"
+    ],
+    "notable_detail": "Identified packaging material waste variance at Delta Foods that recovered roughly EGP 850,000 annually."
+  },
+  {
+    "id": "p022",
+    "name": "Mariam Ezzat",
+    "headline": "Senior Assurance & Accounting Associate at EY Egypt | CPA",
+    "current_title": "Senior Auditor",
+    "current_company": "Ernst & Young (EY) Egypt",
+    "years_experience": 5,
+    "location": "Alexandria, Egypt",
+    "education": "B.Sc. in Commerce, Alexandria University",
+    "skills": [
+      "Financial Auditing",
+      "IFRS",
+      "SAP",
+      "Internal Controls over Financial Reporting (ICFR)",
+      "Consolidation"
+    ],
+    "certifications": [
+      "Certified Public Accountant (CPA)"
+    ],
+    "notable_detail": "Handled technical IFRS 15 and IFRS 16 compliance advisory for international logistics clients based in Alexandria Port."
+  },
+  {
+    "id": "p023",
+    "name": "Tamer Farouk",
+    "headline": "Senior Financial Accountant at Danone | Ex-Deloitte | SAP ECC",
+    "current_title": "Senior Financial Accountant",
+    "current_company": "Danone Egypt",
+    "years_experience": 5,
+    "location": "Cairo, Egypt",
+    "education": "B.Sc. in Accounting, Cairo University",
+    "skills": [
+      "Financial Accounting",
+      "SAP ECC 6.0",
+      "Fixed Asset Management",
+      "Tax Preparation",
+      "Working Capital Optimization"
+    ],
+    "certifications": [
+      "Certified Management Accountant (CMA)"
+    ],
+    "notable_detail": "Spearheaded the integration of electronic invoicing (ETA Portal) directly with Danone's SAP ERP backend."
+  },
+  {
+    "id": "p024",
+    "name": "Dina Sherif",
+    "headline": "General Accountant at B.TECH | CMA Candidate",
+    "current_title": "General Accountant",
+    "current_company": "B.TECH",
+    "years_experience": 4,
+    "location": "Cairo, Egypt",
+    "education": "B.Sc. in Commerce (Major Accounting), Helwan University",
+    "skills": [
+      "General Ledger",
+      "Accounts Payable",
+      "Bank Reconciliation",
+      "Oracle E-Business Suite",
+      "Excel Financial Modeling"
+    ],
+    "certifications": [
+      "CMA Part 1 Passed"
+    ],
+    "notable_detail": "Administered vendor disbursements and monthly balance confirmations for over 150 local suppliers."
+  },
+  {
+    "id": "p025",
+    "name": "Omar Fathy",
+    "headline": "Senior Accountant at Al-Araby Group | Microsoft Dynamics 365",
+    "current_title": "Senior Accountant",
+    "current_company": "Al-Araby Group",
+    "years_experience": 7,
+    "location": "Giza, Egypt",
+    "education": "B.Sc. in Commerce, Banha University",
+    "skills": [
+      "Accounts Receivable",
+      "Microsoft Dynamics 365",
+      "Financial Accounting",
+      "Egyptian Tax Law",
+      "Credit Control"
+    ],
+    "certifications": [],
+    "notable_detail": "Managed trade receivables portfolio of EGP 45M while decreasing Days Sales Outstanding (DSO) by 11 days."
+  },
+  {
+    "id": "p026",
+    "name": "Hoda Soliman",
+    "headline": "Financial Accountant at QNB Alahli | Accounting & Treasury",
+    "current_title": "Financial Accountant",
+    "current_company": "QNB Alahli",
+    "years_experience": 3,
+    "location": "Alexandria, Egypt",
+    "education": "B.Sc. in Accounting, Alexandria University",
+    "skills": [
+      "Bank Reconciliation",
+      "Oracle Financials",
+      "Treasury Operations",
+      "E-Invoicing",
+      "Balance Sheet Analysis"
+    ],
+    "certifications": [],
+    "notable_detail": "Assisted the senior finance manager during the annual CBE external audit of the Alexandria regional branches."
+  },
+  {
+    "id": "p027",
+    "name": "Ramy Nabil",
+    "headline": "Senior GL Accountant at Raya Holding | Egyptian Tax Association Fellow",
+    "current_title": "Senior GL Accountant",
+    "current_company": "Raya Holding",
+    "years_experience": 6,
+    "location": "Cairo, Egypt",
+    "education": "B.Sc. in Commerce, Ain Shams University",
+    "skills": [
+      "Corporate Tax",
+      "WHT",
+      "VAT",
+      "Odoo ERP",
+      "Journal Entries",
+      "Trial Balance"
+    ],
+    "certifications": [
+      "Egyptian Tax Society Fellowship"
+    ],
+    "notable_detail": "Successfully negotiated corporate withholding tax settlement audits for two subsidiary holding entities in 2022."
+  },
+  {
+    "id": "p028",
+    "name": "Ziad Amr",
+    "headline": "Junior Accountant at Fresh Electric | Class of 2023",
+    "current_title": "Junior Accountant",
+    "current_company": "Fresh Electric",
+    "years_experience": 1,
+    "location": "Cairo, Egypt",
+    "education": "B.Sc. in Accounting, Modern Academy in Maadi",
+    "skills": [
+      "Data Entry",
+      "Basic Bookkeeping",
+      "MS Excel",
+      "Petty Cash",
+      "Accounts Payable"
+    ],
+    "certifications": [],
+    "notable_detail": "Volunteered as financial coordinator for the university charity club handling event budgets in senior year."
+  },
+  {
+    "id": "p029",
+    "name": "Aya Magdy",
+    "headline": "Digital Performance Marketing Specialist at Souq / Amazon Egypt",
+    "current_title": "Performance Marketing Specialist",
+    "current_company": "Amazon Egypt",
+    "years_experience": 4,
+    "location": "Cairo, Egypt",
+    "education": "B.Sc. in Commerce (Major Accounting), Cairo University",
+    "skills": [
+      "Google Ads",
+      "Meta Ads Manager",
+      "Growth Marketing",
+      "Excel",
+      "Data Analytics"
+    ],
+    "certifications": [
+      "Google Ads Search Certification",
+      "Meta Certified Media Buying Professional"
+    ],
+    "notable_detail": "Transitioned from auditing intern to full-time digital growth marketing, managing paid acquisition budgets across Egypt."
+  },
+  {
+    "id": "p030",
+    "name": "Mina Girgis",
+    "headline": "Branch Head Cashier & Vault Custodian at Spinneys Egypt",
+    "current_title": "Head Cashier",
+    "current_company": "Spinneys Egypt",
+    "years_experience": 4,
+    "location": "Asyut, Egypt",
+    "education": "B.A. in Social Work, Asyut University",
+    "skills": [
+      "Cash Handling",
+      "POS Systems",
+      "Vault Management",
+      "Shift Reconciliation",
+      "Store Inventory"
+    ],
+    "certifications": [],
+    "notable_detail": "Supervised daily physical cash drops and POS register balance closures across 12 checkout terminals."
+  }
+]

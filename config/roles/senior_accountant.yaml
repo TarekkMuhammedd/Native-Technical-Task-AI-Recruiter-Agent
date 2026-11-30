@@ -1,0 +1,29 @@
+role_id: senior-accountant-001
+title: Senior Accountant
+client_name: Delta Foods
+client_confidential: true
+apply_method: website
+apply_value: https://example.com/native/jobs/senior-accountant   # placeholder link
+language: en
+target_count: 20
+min_years: 4
+max_years: 6
+locations: [Cairo, Giza]
+degree_keyword: accounting
+must_haves:
+  - 4 to 6 years of accounting experience
+  - Bachelor's degree in accounting
+  - Based in Cairo
+nice_to_haves:
+  - Big 4 or FMCG or banking background
+  - CMA or CPA certification
+  - ERP experience (SAP, Oracle, Dynamics)
+target_companies: [Deloitte, PwC, EY, KPMG, Juhayna, Edita, Unilever, Nestle, CIB, Banque Misr, National Bank, QNB]
+exclusions: [Delta Foods, Delta Dairy]
+jd_text: |
+  Senior Accountant (Cairo, onsite, full-time, Sunday to Thursday)
+  Responsibilities: month-end and year-end close, financial statements under IFRS,
+  account reconciliations, budgeting support, coordination with external auditors,
+  and supervising two junior accountants.
+  Requirements: 4 to 6 years of accounting experience, accounting degree,
+  strong Excel, ERP experience is a plus, CMA or CPA is a plus.
