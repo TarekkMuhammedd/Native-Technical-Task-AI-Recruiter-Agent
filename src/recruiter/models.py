@@ -76,4 +76,8 @@ class RoleConfig(BaseModel):
     locations: list[str] = []
     degree_keyword: str = ""
     title_keywords: list[str] = []
+    title_ar: str = ""
+    role_summary: str = ""
+    role_summary_ar: str = ""
+    sender_name: str = ""
     status: RoleStatus = RoleStatus.OPEN

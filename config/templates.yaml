@@ -1,0 +1,29 @@
+connection:   # sent with the invitation, must fit the note limit
+  en:
+    website: "Hi {first_name}, I noticed {hook}. I'm recruiting a {title} in {city} for {company}. Happy to share the application link once we connect."
+    email: "Hi {first_name}, I noticed {hook}. I'm recruiting a {title} in {city} for {company}. Happy to share the details and how to send your CV once we connect."
+    linkedin_chat: "Hi {first_name}, I noticed {hook}. I'm recruiting a {title} in {city} for {company}. Happy to share the details here once we connect."
+  ar:
+    website: "أهلاً {first_name}، لفت انتباهي {hook}. أبحث عن {title} في {city} لصالح {company}، ويسعدني مشاركتك رابط التقديم بعد التواصل."
+    email: "أهلاً {first_name}، لفت انتباهي {hook}. أبحث عن {title} في {city} لصالح {company}، ويسعدني مشاركتك التفاصيل وطريقة إرسال السيرة الذاتية بعد التواصل."
+    linkedin_chat: "أهلاً {first_name}، لفت انتباهي {hook}. أبحث عن {title} في {city} لصالح {company}، ويسعدني مشاركتك التفاصيل هنا بعد التواصل."
+
+job:   # sent after the candidate accepts
+  en:
+    website: "Hi {first_name}, thanks for connecting! I'm {sender} at Native. We're recruiting a {title} in {city} for {company}. {summary} If it sounds interesting, you can apply here: {apply_value}. Happy to answer any questions here."
+    email: "Hi {first_name}, thanks for connecting! I'm {sender} at Native. We're recruiting a {title} in {city} for {company}. {summary} If it sounds interesting, please email your CV to {apply_value}. Happy to answer any questions here."
+    linkedin_chat: "Hi {first_name}, thanks for connecting! I'm {sender} at Native. We're recruiting a {title} in {city} for {company}. {summary} If it sounds interesting, just reply here with your CV and I'll log your application. Happy to answer any questions."
+  ar:
+    website: "أهلاً {first_name}، شكراً لقبول طلب التواصل! أنا {sender} من Native. نبحث عن {title} في {city} لصالح {company}. {summary} إذا كان الدور يهمك يمكنك التقديم عبر الرابط: {apply_value} وإن كان لديك أي سؤال فيسعدني الرد عليك هنا."
+    email: "أهلاً {first_name}، شكراً لقبول طلب التواصل! أنا {sender} من Native. نبحث عن {title} في {city} لصالح {company}. {summary} إذا كان الدور يهمك يرجى إرسال سيرتك الذاتية إلى البريد: {apply_value} وإن كان لديك أي سؤال فيسعدني الرد عليك هنا."
+    linkedin_chat: "أهلاً {first_name}، شكراً لقبول طلب التواصل! أنا {sender} من Native. نبحث عن {title} في {city} لصالح {company}. {summary} إذا كان الدور يهمك يرجى الرد هنا بسيرتك الذاتية وسأسجّل طلبك. وإن كان لديك أي سؤال فيسعدني الرد عليك."
+
+followup:   # sent once, 2 days after the job message with no reply
+  en:
+    website: "Hi {first_name}, just a quick follow-up on the {title} role I shared. If you'd like to apply, here's the link: {apply_value}. If it's not for you, no problem at all. Thanks for your time!"
+    email: "Hi {first_name}, just a quick follow-up on the {title} role I shared. If you'd like to apply, please email your CV to {apply_value}. If it's not for you, no problem at all. Thanks for your time!"
+    linkedin_chat: "Hi {first_name}, just a quick follow-up on the {title} role I shared. If you'd like to apply, just reply here with your CV. If it's not for you, no problem at all. Thanks for your time!"
+  ar:
+    website: "أهلاً {first_name}، مجرد متابعة بسيطة بخصوص وظيفة {title} التي شاركتها معك. إذا كنت ترغب في التقديم فالرابط هنا: {apply_value}. وإن لم يناسبك الدور فلا مشكلة إطلاقاً، وشكراً لوقتك!"
+    email: "أهلاً {first_name}، مجرد متابعة بسيطة بخصوص وظيفة {title} التي شاركتها معك. إذا كنت ترغب في التقديم فيمكنك إرسال سيرتك الذاتية إلى: {apply_value}. وإن لم يناسبك الدور فلا مشكلة إطلاقاً، وشكراً لوقتك!"
+    linkedin_chat: "أهلاً {first_name}، مجرد متابعة بسيطة بخصوص وظيفة {title} التي شاركتها معك. إذا كنت ترغب في التقديم فيكفي أن ترد هنا بسيرتك الذاتية. وإن لم يناسبك الدور فلا مشكلة إطلاقاً، وشكراً لوقتك!"
