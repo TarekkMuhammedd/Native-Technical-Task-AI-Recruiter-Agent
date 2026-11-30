@@ -75,4 +75,5 @@ class RoleConfig(BaseModel):
     max_years: int = 99
     locations: list[str] = []
     degree_keyword: str = ""
+    title_keywords: list[str] = []
     status: RoleStatus = RoleStatus.OPEN

@@ -10,8 +10,8 @@ def _load() -> dict:
     return json.loads(CACHE_FILE.read_text(encoding="utf-8")) if CACHE_FILE.exists() else {}
 
 
-def cached_json(prompt, schema, system=None):
-    key = hashlib.sha256(f"{schema.__name__}|{system}|{prompt}".encode()).hexdigest()
+def cached_json(prompt, schema, system=None, key=None):
+    key = key or hashlib.sha256(f"{schema.__name__}|{system}|{prompt}".encode()).hexdigest()
     cache = _load()
     if key in cache:
         return schema.model_validate(cache[key])

@@ -3,6 +3,9 @@ import re
 from pydantic import BaseModel
 from recruiter.cache import cached_json
 from recruiter.models import LinkedInProfile, RoleConfig, SearchProfile
+import os
+
+USE_LLM_REASONS = os.getenv("LLM_REASONS", "1") == "1"
 
 CERTS = ["CPA", "CMA", "ACCA"]
 ERPS = ["SAP", "Oracle", "Dynamics", "ERP"]
@@ -35,6 +38,8 @@ def hard_filter(role: RoleConfig, p: LinkedInProfile) -> str | None:
         return f"location: {p.location}"
     if role.degree_keyword and role.degree_keyword.lower() not in p.education.lower():
         return f"degree: {p.education}"
+    if role.title_keywords and not any(k.lower() in p.current_title.lower() for k in role.title_keywords):
+        return f"title not relevant: {p.current_title}"
     return None
 
 
@@ -60,29 +65,31 @@ def _fallback_reason(p, b):
 
 
 def _write_reasons(role, scored):
-    """Fill the 'reason' field for each scored row, 10 candidates per LLM call."""
+    """Fill the 'reason' field for each row; LLM is optional (LLM_REASONS=0 skips it)."""
     for i in range(0, len(scored), 10):
         batch = scored[i:i + 10]
-        lines = [
-            f"id={r['p'].id} | {r['p'].current_title} at {r['p'].current_company} | "
-            f"{r['p'].years_experience} yrs | certs={r['p'].certifications} | "
-            f"skills={r['p'].skills} | score={r['score']} | points={r['breakdown']}"
-            for r in batch
-        ]
-        prompt = (f"Role: {role.title}. Nice-to-haves: {role.nice_to_haves}.\n"
-                  "Candidates:\n" + "\n".join(lines) +
-                  "\nReturn one item per candidate with its id and reason.")
-        print(f"[scoring] writing reasons for candidates {i + 1}-{i + len(batch)}...")
-        try:
-            out = cached_json(prompt, ReasonBatch, REASON_SYSTEM)
-            reasons = {x.id: x.reason for x in out.items}
-        except Exception as e:
-            print(f"[scoring] LLM failed ({e}); using fallback reasons")
-            reasons = {}
+        reasons = {}
+        if USE_LLM_REASONS:
+            lines = [
+                f"id={r['p'].id} | {r['p'].current_title} at {r['p'].current_company} | "
+                f"{r['p'].years_experience} yrs | certs={r['p'].certifications} | "
+                f"skills={r['p'].skills} | score={r['score']} | points={r['breakdown']}"
+                for r in batch
+            ]
+            prompt = (f"Role: {role.title}. Nice-to-haves: {role.nice_to_haves}.\n"
+                      "Candidates:\n" + "\n".join(lines) +
+                      "\nReturn one item per candidate with its id and reason.")
+            print(f"[scoring] writing reasons for candidates {i + 1}-{i + len(batch)}...")
+            try:
+                out = cached_json(prompt, ReasonBatch, REASON_SYSTEM)
+                reasons = {x.id: x.reason for x in out.items}
+            except Exception as e:
+                print(f"[scoring] LLM failed ({e}); using fallback reasons")
         for r in batch:
             r["reason"] = reasons.get(r["p"].id) or _fallback_reason(r["p"], r["breakdown"])
 
 
+            
 def rank_candidates(role, search, profiles, already_contacted=frozenset()):
     scored, rejected = [], []
     for p in profiles:

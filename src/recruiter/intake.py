@@ -14,4 +14,4 @@ def build_search_profile(role: RoleConfig) -> SearchProfile:
         f"EXCLUDE (use NOT in queries): {role.exclusions}\n"
         f"YEARS: {role.min_years}-{role.max_years}. LOCATIONS: {role.locations}"
     )
-    return cached_json(prompt, SearchProfile, SYSTEM)
+    return cached_json(prompt, SearchProfile, SYSTEM, key=f"intake::{role.role_id}")
