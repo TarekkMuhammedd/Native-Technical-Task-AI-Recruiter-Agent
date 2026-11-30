@@ -1,0 +1,20 @@
+# Daily caps (per LinkedIn account)
+daily_invites: 15
+ramp_start_invites: 5       # first active day
+ramp_step_per_day: 2        # +2 per day until daily_invites is reached (account warm-up)
+weekly_invites: 80
+daily_profile_views: 60
+daily_messages: 30          # job messages + follow-ups
+
+# Human-like pacing between actions (seconds)
+min_delay_seconds: 45
+max_delay_seconds: 180
+
+# Working window (Cairo time)
+active_days: [sun, mon, tue, wed, thu]
+active_start_hour: 9
+active_end_hour: 18
+
+# Follow-up logic
+followup_after_days: 2
+no_response_after_followup_days: 2

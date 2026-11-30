@@ -1,0 +1,21 @@
+﻿profile_id,name,score,status,invited_at,connected_at,messaged_at,followed_up_at,replied_at,reply_class,needs_human
+p032,Rana El-Sayed,99,invited,2026-11-30T10:00:00,,,,,,0
+p009,Aya Samir,96,no_response,2026-11-30T10:00:00,2026-12-01T10:00:00,2026-12-01T10:00:00,2026-12-06T10:00:00,,,0
+p017,Amr Shehata,96,replied,2026-11-30T10:00:00,2026-12-01T10:00:00,2026-12-01T10:00:00,,2026-12-06T10:00:00,interested,0
+p020,Mahmoud Abdelrahman,96,replied,2026-11-30T10:00:00,2026-12-01T10:00:00,2026-12-01T10:00:00,2026-12-06T10:00:00,2026-12-07T10:00:00,question,1
+p023,Salma Abdelrahman,96,invited,2026-11-30T10:00:00,,,,,,0
+p028,Youssef Soliman,96,invited,2026-12-01T10:00:00,,,,,,0
+p008,Hana Zaki,93,replied,2026-12-01T10:00:00,2026-12-06T10:00:00,2026-12-06T10:00:00,2026-12-08T10:00:00,2026-12-09T10:00:00,question,1
+p019,Mahmoud Lotfy,93,not_interested,2026-12-01T10:00:00,2026-12-06T10:00:00,2026-12-06T10:00:00,,2026-12-07T10:00:00,not_interested,0
+p030,Mona Shehata,93,invited,2026-12-01T10:00:00,,,,,,0
+p026,Sara Fawzy,90,replied,2026-12-01T10:00:00,2026-12-06T10:00:00,2026-12-06T10:00:00,2026-12-08T10:00:00,2026-12-09T10:00:00,question,1
+p018,Nada Ibrahim,88,no_response,2026-12-01T10:00:00,2026-12-06T10:00:00,2026-12-06T10:00:00,2026-12-08T10:00:00,,,0
+p024,Tamer Farouk,88,invited,2026-12-01T10:00:00,,,,,,0
+p033,Sara Farouk,85,invited,2026-12-06T10:00:00,,,,,,0
+p007,Rana Ibrahim,74,replied,2026-12-06T10:00:00,2026-12-07T10:00:00,2026-12-07T10:00:00,,2026-12-08T10:00:00,interested,0
+p034,Sara Gamal,74,invited,2026-12-06T10:00:00,,,,,,0
+p031,Ahmed Farouk,71,invited,2026-12-06T10:00:00,,,,,,0
+p002,Salma Fahmy,69,replied,2026-12-06T10:00:00,2026-12-07T10:00:00,2026-12-07T10:00:00,,2026-12-08T10:00:00,interested,0
+p012,Aya Mostafa,69,replied,2026-12-06T10:00:00,2026-12-07T10:00:00,2026-12-07T10:00:00,,2026-12-08T10:00:00,question,1
+p004,Aya Zaki,65,invited,2026-12-06T10:00:00,,,,,,0
+p005,Mariam Abdelrahman,59,replied,2026-12-06T10:00:00,2026-12-07T10:00:00,2026-12-07T10:00:00,2026-12-09T10:00:00,2026-12-10T10:00:00,interested,0
