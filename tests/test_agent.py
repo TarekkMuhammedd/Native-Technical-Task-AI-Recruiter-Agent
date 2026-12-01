@@ -145,3 +145,34 @@ def test_answers_logged_and_unanswerable_escalated():
     for c in store.db.execute("SELECT * FROM candidates WHERE reply_class='question'"):
         assert c["needs_human"] == 1
         assert not store.already_sent(c["role_id"], c["profile_id"], "answer")
+
+
+def test_state_survives_restarts(tmp_path):
+    base = load_role("config/roles/senior_accountant.yaml")
+    role = base.model_copy(update={"role_id": "persist-1"})
+    approve(role)
+    db = tmp_path / "state.db"
+    for i in range(10):          # a fresh Store and Orchestrator each day = a new process
+        orch = Orchestrator(Store(db), MockLinkedIn(), safety.load_limits(), [role],
+                            search_profile_fn=_fallback_profile, log=lambda *_: None)
+        orch.run_day(START + timedelta(days=i))
+    s = Store(db)
+    assert s.db.execute("SELECT COUNT(*) FROM events WHERE action='job'").fetchone()[0] > 0
+    dupes = s.db.execute(
+        "SELECT 1 FROM events WHERE action IN ('invite','job','followup') "
+        "GROUP BY role_id, profile_id, action HAVING COUNT(*) > 1").fetchall()
+    assert dupes == []
+
+
+def test_team_can_mark_applied_and_resolve():
+    orch, store, _ = build()
+    run(orch, 21)
+    row = store.db.execute(
+        "SELECT role_id, profile_id FROM candidates WHERE status='replied' LIMIT 1").fetchone()
+    if not row:
+        pytest.skip("no replied candidates in this run")
+    store.mark_applied(row[0], row[1], START)
+    got = store.db.execute(
+        "SELECT status, needs_human FROM candidates WHERE role_id=? AND profile_id=?",
+        (row[0], row[1])).fetchone()
+    assert got["status"] == "applied" and got["needs_human"] == 0

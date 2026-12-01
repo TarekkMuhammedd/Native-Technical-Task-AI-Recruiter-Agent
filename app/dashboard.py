@@ -1,4 +1,6 @@
+import json
 import sys
+from datetime import datetime
 from pathlib import Path
 
 sys.path.insert(0, "src")
@@ -50,8 +52,9 @@ if new_status != current:
 if st.sidebar.button("Sync to Google Sheet"):
     st.sidebar.info(push_to_sheet(store, list(roles)))
 
-tab1, tab2, tab3, tab4, tab5 = st.tabs(
-    ["Dashboard", "Candidates", "Needs human", "Messages & approval", "Activity log"])
+tab1, tab2, tab3, tab4, tab5, tab6 = st.tabs(
+    ["Dashboard", "Candidates", "Replies & applications", "Messages & approval",
+     "Sent messages", "Activity log"])
 
 # ---------------- dashboard
 with tab1:
@@ -69,7 +72,7 @@ with tab1:
     st.dataframe(pd.DataFrame(rows), hide_index=True)
 
     f = store.funnel(role_id)
-    st.subheader(f"{role.title}")
+    st.subheader(role.title)
     cols = st.columns(5)
     cols[0].metric("Invites sent", f["invites_sent"])
     cols[1].metric("Acceptance rate", pct(f["accepted"], f["invites_sent"]))
@@ -85,7 +88,7 @@ with tab1:
 with tab2:
     cands = pd.DataFrame([dict(c) for c in store.all_candidates(role_id)])
     if cands.empty:
-        st.info("No candidates yet. Run scripts/run_daily.py first.")
+        st.info("No candidates yet. Run scripts/run_daily.py or scripts/run_once.py first.")
     else:
         pick = st.multiselect("Filter by status", sorted(cands["status"].unique()))
         view = cands if not pick else cands[cands["status"].isin(pick)]
@@ -93,13 +96,31 @@ with tab2:
                            "messaged_at", "followed_up_at", "replied_at", "reply_class",
                            "needs_human"]], hide_index=True)
 
-# ---------------- escalations
+# ---------------- replies, escalations, applications
 with tab3:
-    queue = [c for c in store.all_candidates(role_id) if c["needs_human"]]
-    if not queue:
+    all_c = store.all_candidates(role_id)
+    needs = [c for c in all_c if c["needs_human"]]
+    waiting = [c for c in all_c if c["status"] == "replied" and not c["needs_human"]]
+
+    st.subheader(f"Needs a human ({len(needs)})")
+    if not needs:
         st.success("Nothing to review.")
-    for c in queue:
-        st.markdown(f"**{c['name']}** ({c['reply_class']}): {c['reply_text']}")
+    for c in needs:
+        a, b = st.columns([5, 1])
+        a.markdown(f"**{c['name']}** ({c['reply_class']}): {c['reply_text']}")
+        if b.button("Resolve", key=f"res-{role_id}-{c['profile_id']}"):
+            store.resolve(role_id, c["profile_id"], datetime.now())
+            st.rerun()
+
+    st.subheader(f"Replied, waiting for an application ({len(waiting)})")
+    st.caption("For website and email roles the agent cannot see applications. "
+               "When the team receives one, mark it here.")
+    for c in waiting:
+        a, b = st.columns([5, 1])
+        a.markdown(f"**{c['name']}** ({c['reply_class']}): {c['reply_text']}")
+        if b.button("Mark applied", key=f"app-{role_id}-{c['profile_id']}"):
+            store.mark_applied(role_id, c["profile_id"], datetime.now())
+            st.rerun()
 
 # ---------------- templates and approval
 with tab4:
@@ -121,8 +142,21 @@ with tab4:
             approve(role)
             st.rerun()
 
-# ---------------- audit log
+# ---------------- simulated outbox
 with tab5:
+    outbox = Path("data/mock_outbox.jsonl")
+    if not outbox.exists():
+        st.info("No messages sent yet.")
+    else:
+        rows = [json.loads(x) for x in outbox.read_text(encoding="utf-8").splitlines() if x.strip()]
+        df = pd.DataFrame(rows)
+        names = {c["profile_id"]: c["name"] for rid in roles for c in store.all_candidates(rid)}
+        df.insert(1, "name", df["profile_id"].map(names))
+        st.caption("Everything the agent sent through the simulated LinkedIn, newest first.")
+        st.dataframe(df.iloc[::-1], hide_index=True)
+
+# ---------------- audit log
+with tab6:
     ev = store.db.execute("SELECT ts, role_id, profile_id, action, detail FROM events "
                           "ORDER BY id DESC LIMIT 200").fetchall()
     st.dataframe(pd.DataFrame([dict(e) for e in ev]), hide_index=True)

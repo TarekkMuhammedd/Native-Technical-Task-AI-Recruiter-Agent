@@ -38,6 +38,7 @@ class LinkedInProfile(BaseModel):
     skills: list[str]
     certifications: list[str]
     notable_detail: str  # specific thing used to personalize messages
+    detail_hook: str = ""   # short phrase from the profile for the connection note
 
 
 class SearchProfile(BaseModel):

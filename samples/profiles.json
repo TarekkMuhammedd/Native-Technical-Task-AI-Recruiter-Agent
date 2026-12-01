@@ -15,7 +15,8 @@
       "Excel"
     ],
     "certifications": [],
-    "notable_detail": "Took part in an IFRS 16 implementation project"
+    "notable_detail": "Took part in an IFRS 16 implementation project",
+    "detail_hook": "your work on an IFRS 16 implementation"
   },
   {
     "id": "p002",
@@ -34,7 +35,8 @@
       "SAP"
     ],
     "certifications": [],
-    "notable_detail": "Posted about preparing for the CPA exam while working full time"
+    "notable_detail": "Posted about preparing for the CPA exam while working full time",
+    "detail_hook": "your post about preparing for the CPA exam"
   },
   {
     "id": "p003",
@@ -55,7 +57,8 @@
     "certifications": [
       "CMA"
     ],
-    "notable_detail": "Built a cash-flow forecasting model for the treasury team"
+    "notable_detail": "Built a cash-flow forecasting model for the treasury team",
+    "detail_hook": "your cash-flow forecasting model for treasury"
   },
   {
     "id": "p004",
@@ -73,7 +76,8 @@
       "Cost Accounting"
     ],
     "certifications": [],
-    "notable_detail": "Trained a team of four junior accountants"
+    "notable_detail": "Trained a team of four junior accountants",
+    "detail_hook": "that you trained four junior accountants"
   },
   {
     "id": "p005",
@@ -91,7 +95,8 @@
       "Budgeting"
     ],
     "certifications": [],
-    "notable_detail": "Led the migration of month-end close from Excel to SAP, cutting close time from 8 to 5 days"
+    "notable_detail": "Led the migration of month-end close from Excel to SAP, cutting close time from 8 to 5 days",
+    "detail_hook": "your Excel-to-SAP month-end close migration"
   },
   {
     "id": "p006",
@@ -110,7 +115,8 @@
       "Excel-based"
     ],
     "certifications": [],
-    "notable_detail": "Supported a VAT compliance review across three entities"
+    "notable_detail": "Supported a VAT compliance review across three entities",
+    "detail_hook": "your VAT compliance review across three entities"
   },
   {
     "id": "p007",
@@ -128,7 +134,8 @@
       "Account Reconciliation"
     ],
     "certifications": [],
-    "notable_detail": "Automated bank reconciliations using Power Query"
+    "notable_detail": "Automated bank reconciliations using Power Query",
+    "detail_hook": "your bank reconciliation automation with Power Query"
   },
   {
     "id": "p008",
@@ -149,7 +156,8 @@
     "certifications": [
       "CMA"
     ],
-    "notable_detail": "Took part in an IFRS 16 implementation project"
+    "notable_detail": "Took part in an IFRS 16 implementation project",
+    "detail_hook": "your work on an IFRS 16 implementation"
   },
   {
     "id": "p009",
@@ -170,7 +178,8 @@
     "certifications": [
       "CMA"
     ],
-    "notable_detail": "Took part in an IFRS 16 implementation project"
+    "notable_detail": "Took part in an IFRS 16 implementation project",
+    "detail_hook": "your work on an IFRS 16 implementation"
   },
   {
     "id": "p010",
@@ -188,7 +197,8 @@
       "Excel"
     ],
     "certifications": [],
-    "notable_detail": "Worked on the statutory audit of a listed FMCG group"
+    "notable_detail": "Worked on the statutory audit of a listed FMCG group",
+    "detail_hook": "your statutory audit work on a listed FMCG group"
   },
   {
     "id": "p011",
@@ -209,7 +219,8 @@
     "certifications": [
       "CMA"
     ],
-    "notable_detail": "Automated bank reconciliations using Power Query"
+    "notable_detail": "Automated bank reconciliations using Power Query",
+    "detail_hook": "your bank reconciliation automation with Power Query"
   },
   {
     "id": "p012",
@@ -228,7 +239,8 @@
       "SAP"
     ],
     "certifications": [],
-    "notable_detail": "Volunteers as a finance mentor for fresh graduates"
+    "notable_detail": "Volunteers as a finance mentor for fresh graduates",
+    "detail_hook": "that you mentor fresh graduates in finance"
   },
   {
     "id": "p013",
@@ -246,7 +258,8 @@
       "IFRS"
     ],
     "certifications": [],
-    "notable_detail": "Trained a team of four junior accountants"
+    "notable_detail": "Trained a team of four junior accountants",
+    "detail_hook": "that you trained four junior accountants"
   },
   {
     "id": "p014",
@@ -264,7 +277,8 @@
       "Internal Audit"
     ],
     "certifications": [],
-    "notable_detail": "Automated bank reconciliations using Power Query"
+    "notable_detail": "Automated bank reconciliations using Power Query",
+    "detail_hook": "your bank reconciliation automation with Power Query"
   },
   {
     "id": "p015",
@@ -285,7 +299,8 @@
     "certifications": [
       "CMA"
     ],
-    "notable_detail": "Recently completed the CMA Part 2 exam"
+    "notable_detail": "Recently completed the CMA Part 2 exam",
+    "detail_hook": "that you recently completed CMA Part 2"
   },
   {
     "id": "p016",
@@ -303,7 +318,8 @@
       "Cost Accounting"
     ],
     "certifications": [],
-    "notable_detail": "Took part in an IFRS 16 implementation project"
+    "notable_detail": "Took part in an IFRS 16 implementation project",
+    "detail_hook": "your work on an IFRS 16 implementation"
   },
   {
     "id": "p017",
@@ -324,7 +340,8 @@
     "certifications": [
       "CMA"
     ],
-    "notable_detail": "Supported a VAT compliance review across three entities"
+    "notable_detail": "Supported a VAT compliance review across three entities",
+    "detail_hook": "your VAT compliance review across three entities"
   },
   {
     "id": "p018",
@@ -345,7 +362,8 @@
     "certifications": [
       "ACCA (in progress)"
     ],
-    "notable_detail": "Recently completed the CMA Part 2 exam"
+    "notable_detail": "Recently completed the CMA Part 2 exam",
+    "detail_hook": "that you recently completed CMA Part 2"
   },
   {
     "id": "p019",
@@ -366,7 +384,8 @@
     "certifications": [
       "CMA"
     ],
-    "notable_detail": "Volunteers as a finance mentor for fresh graduates"
+    "notable_detail": "Volunteers as a finance mentor for fresh graduates",
+    "detail_hook": "that you mentor fresh graduates in finance"
   },
   {
     "id": "p020",
@@ -387,7 +406,8 @@
     "certifications": [
       "CPA"
     ],
-    "notable_detail": "Volunteers as a finance mentor for fresh graduates"
+    "notable_detail": "Volunteers as a finance mentor for fresh graduates",
+    "detail_hook": "that you mentor fresh graduates in finance"
   },
   {
     "id": "p021",
@@ -406,7 +426,8 @@
       "Excel-based"
     ],
     "certifications": [],
-    "notable_detail": "Recently completed the CMA Part 2 exam"
+    "notable_detail": "Recently completed the CMA Part 2 exam",
+    "detail_hook": "that you recently completed CMA Part 2"
   },
   {
     "id": "p022",
@@ -424,7 +445,8 @@
       "Cost Accounting"
     ],
     "certifications": [],
-    "notable_detail": "Built a cash-flow forecasting model for the treasury team"
+    "notable_detail": "Built a cash-flow forecasting model for the treasury team",
+    "detail_hook": "your cash-flow forecasting model for treasury"
   },
   {
     "id": "p023",
@@ -445,7 +467,8 @@
     "certifications": [
       "CPA"
     ],
-    "notable_detail": "Volunteers as a finance mentor for fresh graduates"
+    "notable_detail": "Volunteers as a finance mentor for fresh graduates",
+    "detail_hook": "that you mentor fresh graduates in finance"
   },
   {
     "id": "p024",
@@ -466,7 +489,8 @@
     "certifications": [
       "ACCA (in progress)"
     ],
-    "notable_detail": "Worked on the statutory audit of a listed FMCG group"
+    "notable_detail": "Worked on the statutory audit of a listed FMCG group",
+    "detail_hook": "your statutory audit work on a listed FMCG group"
   },
   {
     "id": "p025",
@@ -484,7 +508,8 @@
       "Cost Accounting"
     ],
     "certifications": [],
-    "notable_detail": "Built a cash-flow forecasting model for the treasury team"
+    "notable_detail": "Built a cash-flow forecasting model for the treasury team",
+    "detail_hook": "your cash-flow forecasting model for treasury"
   },
   {
     "id": "p026",
@@ -505,7 +530,8 @@
     "certifications": [
       "CMA"
     ],
-    "notable_detail": "Recently completed the CMA Part 2 exam"
+    "notable_detail": "Recently completed the CMA Part 2 exam",
+    "detail_hook": "that you recently completed CMA Part 2"
   },
   {
     "id": "p027",
@@ -526,7 +552,8 @@
     "certifications": [
       "CPA"
     ],
-    "notable_detail": "Trained a team of four junior accountants"
+    "notable_detail": "Trained a team of four junior accountants",
+    "detail_hook": "that you trained four junior accountants"
   },
   {
     "id": "p028",
@@ -547,7 +574,8 @@
     "certifications": [
       "CMA"
     ],
-    "notable_detail": "Trained a team of four junior accountants"
+    "notable_detail": "Trained a team of four junior accountants",
+    "detail_hook": "that you trained four junior accountants"
   },
   {
     "id": "p029",
@@ -568,7 +596,8 @@
     "certifications": [
       "CPA"
     ],
-    "notable_detail": "Automated bank reconciliations using Power Query"
+    "notable_detail": "Automated bank reconciliations using Power Query",
+    "detail_hook": "your bank reconciliation automation with Power Query"
   },
   {
     "id": "p030",
@@ -589,7 +618,8 @@
     "certifications": [
       "CPA"
     ],
-    "notable_detail": "Posted about preparing for the CPA exam while working full time"
+    "notable_detail": "Posted about preparing for the CPA exam while working full time",
+    "detail_hook": "your post about preparing for the CPA exam"
   },
   {
     "id": "p031",
@@ -607,7 +637,8 @@
       "Excel"
     ],
     "certifications": [],
-    "notable_detail": "Recently completed the CMA Part 2 exam"
+    "notable_detail": "Recently completed the CMA Part 2 exam",
+    "detail_hook": "that you recently completed CMA Part 2"
   },
   {
     "id": "p032",
@@ -628,7 +659,8 @@
     "certifications": [
       "CPA"
     ],
-    "notable_detail": "Trained a team of four junior accountants"
+    "notable_detail": "Trained a team of four junior accountants",
+    "detail_hook": "that you trained four junior accountants"
   },
   {
     "id": "p033",
@@ -649,7 +681,8 @@
     "certifications": [
       "CMA (in progress)"
     ],
-    "notable_detail": "Trained a team of four junior accountants"
+    "notable_detail": "Trained a team of four junior accountants",
+    "detail_hook": "that you trained four junior accountants"
   },
   {
     "id": "p034",
@@ -667,6 +700,7 @@
       "Budgeting"
     ],
     "certifications": [],
-    "notable_detail": "Worked on the statutory audit of a listed FMCG group"
+    "notable_detail": "Worked on the statutory audit of a listed FMCG group",
+    "detail_hook": "your statutory audit work on a listed FMCG group"
   }
 ]

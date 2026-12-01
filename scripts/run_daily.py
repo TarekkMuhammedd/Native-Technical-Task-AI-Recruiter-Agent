@@ -29,8 +29,9 @@ ap.add_argument("--pause-days", default="", help="day indexes with the pause swi
 ap.add_argument("--status-schedule", default="", help="e.g. 2:on_hold,5:open (applies to all roles)")
 args = ap.parse_args()
 
-if not args.keep_db and Path(DB_PATH).exists():
-    Path(DB_PATH).unlink()
+if not args.keep_db:
+    Path(DB_PATH).unlink(missing_ok=True)
+    Path("data/mock_outbox.jsonl").unlink(missing_ok=True)
 
 roles = [load_role(p) for p in args.roles]
 if args.target_count:

@@ -88,6 +88,15 @@ class Store:
             f"SELECT * FROM candidates WHERE role_id=? AND status=? ORDER BY {order}",
             (role_id, status)).fetchall()
 
+
+    def mark_applied(self, role_id, pid, now):
+        self.update(role_id, pid, now, status="applied", needs_human=0)
+        self.record(now, role_id, pid, "applied", "marked by team")
+
+    def resolve(self, role_id, pid, now):
+        self.update(role_id, pid, now, needs_human=0)
+        self.record(now, role_id, pid, "resolved", "handled by team")
+
     def all_candidates(self, role_id):
         return self.db.execute(
             "SELECT * FROM candidates WHERE role_id=? ORDER BY score DESC, profile_id",

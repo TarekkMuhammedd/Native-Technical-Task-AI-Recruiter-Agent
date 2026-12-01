@@ -6,7 +6,7 @@ def get_adapter():
     kind = os.getenv("LINKEDIN_ADAPTER", "mock")
     if kind == "mock":
         from recruiter.adapters.mock import MockLinkedIn
-        return MockLinkedIn()
+        return MockLinkedIn(outbox_path="data/mock_outbox.jsonl")
     if kind == "real":
         from recruiter.adapters.real_stub import RealLinkedInStub
         return RealLinkedInStub()

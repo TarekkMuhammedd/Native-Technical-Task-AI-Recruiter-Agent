@@ -34,14 +34,18 @@ def _cert(p: LinkedInProfile) -> str | None:
 
 
 def _hook_options(p: LinkedInProfile, lang: str) -> list[str]:
+    """Most specific first; render_connection picks the first one that fits the limit."""
     cert = _cert(p)
+    detail = getattr(p, "detail_hook", "") if lang != "ar" else ""   # detail hooks: English only
     if lang == "ar":
         base = f"عملك كـ {p.current_title} في {p.current_company}"
         opts = [base + (f" وشهادة {cert}" if cert else ""), base, f"عملك في {p.current_company}"]
     else:
         base = f"your work as {p.current_title} at {p.current_company}"
         opts = [base + (f" and your {cert}" if cert else ""), base, f"your work at {p.current_company}"]
-    return list(dict.fromkeys(opts))  # longest first, no duplicates
+    if detail:
+        opts.insert(0, detail)
+    return list(dict.fromkeys(opts))
 
 
 def _fill(template: str, role: RoleConfig, p: LinkedInProfile, hook: str = "") -> str:
