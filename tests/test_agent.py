@@ -135,3 +135,13 @@ def test_notes_fit_linkedin_limit():
     run(orch, 1)
     notes = [r[0] for r in store.db.execute("SELECT note FROM candidates")]
     assert notes and all(len(n) <= NOTE_LIMIT for n in notes)
+
+def test_answers_logged_and_unanswerable_escalated():
+    orch, store, _ = build()
+    run(orch, 21)
+    for c in store.db.execute("SELECT * FROM candidates WHERE reply_class='question_answered'"):
+        assert c["needs_human"] == 0
+        assert store.already_sent(c["role_id"], c["profile_id"], "answer")
+    for c in store.db.execute("SELECT * FROM candidates WHERE reply_class='question'"):
+        assert c["needs_human"] == 1
+        assert not store.already_sent(c["role_id"], c["profile_id"], "answer")

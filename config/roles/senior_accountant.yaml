@@ -32,3 +32,11 @@ jd_text: |
 sender_name: ""   # your name, or leave empty for "a recruiter"
 role_summary: "Full-time, onsite in Cairo (Sunday to Thursday). The role covers month-end and year-end close, IFRS financial statements, account reconciliations, and supervising two junior accountants."
 role_summary_ar: "وظيفة بدوام كامل من مقر العمل في القاهرة (من الأحد إلى الخميس). تشمل المهام الإقفال الشهري والسنوي، والقوائم المالية وفق معايير IFRS، والمطابقات الحسابية، والإشراف على محاسبَين مبتدئَين."
+faq:
+  location: "The role is based in Cairo and is onsite."
+  working_hours: "The working days are Sunday to Thursday (full-time). The exact daily hours are not stated in the job description I have."
+  role_type: "It is a full-time position."
+faq_ar:
+  location: "مقر العمل في القاهرة والعمل من المكتب."
+  working_hours: "أيام العمل من الأحد إلى الخميس بدوام كامل. ساعات العمل اليومية غير مذكورة في الوصف الوظيفي المتاح لدي."
+  role_type: "الوظيفة بدوام كامل."

@@ -1,0 +1,42 @@
+role_id: financial-analyst-001
+title: Financial Analyst
+title_ar: محلل مالي
+client_name: Delta Foods
+client_confidential: true
+apply_method: email
+apply_value: careers@example.com
+language: en
+sender_name: ""
+target_count: 10
+min_years: 3
+max_years: 6
+locations: [Cairo, Giza]
+degree_keyword: accounting
+title_keywords: [financial, analyst, accountant, audit]
+skills: [Financial Modeling, Budgeting, Forecasting, Variance Analysis, Excel, IFRS]
+must_haves:
+  - 3 to 6 years of financial analysis or accounting experience
+  - Bachelor's degree in accounting
+  - Based in Cairo
+nice_to_haves:
+  - Big 4 or FMCG or banking background
+  - CMA or CPA certification
+  - ERP experience (SAP, Oracle, Dynamics)
+target_companies: [Deloitte, PwC, EY, KPMG, Juhayna, Edita, Unilever, Nestle, CIB, Banque Misr, National Bank, QNB]
+exclusions: [Delta Foods, Delta Dairy]
+role_summary: "Full-time, onsite in Cairo (Sunday to Thursday). The role covers monthly management reporting, budgeting and forecasting, and variance analysis for the finance team."
+role_summary_ar: "وظيفة بدوام كامل من مقر العمل في القاهرة (من الأحد إلى الخميس). تشمل المهام التقارير الإدارية الشهرية، والموازنات والتوقعات المالية، وتحليل الانحرافات لفريق المالية."
+faq:
+  location: "The role is based in Cairo and is onsite."
+  working_hours: "The working days are Sunday to Thursday (full-time). The exact daily hours are not stated in the job description I have."
+  role_type: "It is a full-time position."
+faq_ar:
+  location: "مقر العمل في القاهرة والعمل من المكتب."
+  working_hours: "أيام العمل من الأحد إلى الخميس بدوام كامل. ساعات العمل اليومية غير مذكورة في الوصف الوظيفي المتاح لدي."
+  role_type: "الوظيفة بدوام كامل."
+jd_text: |
+  Financial Analyst (Cairo, onsite, full-time, Sunday to Thursday)
+  Responsibilities: monthly management reporting, budgeting and forecasting,
+  variance analysis, and supporting the finance manager with ad hoc analysis.
+  Requirements: 3 to 6 years of experience, accounting degree, strong Excel,
+  ERP experience is a plus, CMA or CPA is a plus.

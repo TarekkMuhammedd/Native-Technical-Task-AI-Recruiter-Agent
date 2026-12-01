@@ -12,6 +12,7 @@ class MockLinkedIn(LinkedInAdapter):
         "Yes, I'm interested, thanks for reaching out!",
         "Thanks, but I'm not looking right now.",
         "Is this role onsite or hybrid? What are the working hours?",
+        "What salary range are you offering?",
         None,
         None,
     ]

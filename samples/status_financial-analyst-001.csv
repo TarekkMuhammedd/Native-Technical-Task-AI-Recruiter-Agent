@@ -1,0 +1,11 @@
+﻿profile_id,name,score,status,invited_at,connected_at,messaged_at,followed_up_at,replied_at,reply_class,needs_human
+p018,Nada Ibrahim,82,replied,2026-12-02T10:00:00,2026-12-03T10:00:00,2026-12-03T10:00:00,,2026-12-06T10:00:00,question,1
+p024,Tamer Farouk,82,not_interested,2026-12-02T10:00:00,2026-12-03T10:00:00,2026-12-03T10:00:00,,2026-12-06T10:00:00,not_interested,0
+p033,Sara Farouk,82,invited,2026-12-03T10:00:00,,,,,,0
+p004,Aya Zaki,65,replied,2026-12-03T10:00:00,2026-12-06T10:00:00,2026-12-06T10:00:00,,2026-12-07T10:00:00,question_answered,0
+p007,Rana Ibrahim,65,invited,2026-12-03T10:00:00,,,,,,0
+p002,Salma Fahmy,63,invited,2026-12-03T10:00:00,,,,,,0
+p012,Aya Mostafa,63,replied,2026-12-03T10:00:00,2026-12-06T10:00:00,2026-12-06T10:00:00,,2026-12-07T10:00:00,question_answered,0
+p005,Mariam Abdelrahman,50,invited,2026-12-03T10:00:00,,,,,,0
+p010,Yasmin Hassan,50,replied,2026-12-03T10:00:00,2026-12-06T10:00:00,2026-12-06T10:00:00,2026-12-08T10:00:00,2026-12-09T10:00:00,question,1
+p022,Rana Lotfy,50,replied,2026-12-03T10:00:00,2026-12-06T10:00:00,2026-12-06T10:00:00,,2026-12-07T10:00:00,interested,0

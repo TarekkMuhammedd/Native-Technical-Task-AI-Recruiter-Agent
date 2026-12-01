@@ -8,17 +8,20 @@ from pathlib import Path
 
 sys.path.insert(0, "src")
 os.environ.setdefault("LLM_REASONS", "0")   # no slow LLM calls in the daily loop
+os.environ.setdefault("INTAKE_LLM", "0")    # intake: cache or code fallback only
 
 from recruiter.adapters.mock import MockLinkedIn
 from recruiter.orchestrator import Orchestrator
 from recruiter.roles import load_role
 from recruiter.safety import load_limits, set_paused
+from recruiter.sheets import push_to_sheet
 from recruiter.store import DB_PATH, Store
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--roles", nargs="+", default=["config/roles/senior_accountant.yaml"])
 ap.add_argument("--days", type=int, default=12)
 ap.add_argument("--start", help="YYYY-MM-DD (default: today)")
+ap.add_argument("--target-count", type=int, help="override target_count for every role")
 ap.add_argument("--keep-db", action="store_true",
                 help="keep the DB from a previous run (the mock LinkedIn forgets its state, so use rarely)")
 ap.add_argument("--live-pacing", action="store_true", help="really sleep 45-180s between actions")
@@ -30,6 +33,8 @@ if not args.keep_db and Path(DB_PATH).exists():
     Path(DB_PATH).unlink()
 
 roles = [load_role(p) for p in args.roles]
+if args.target_count:
+    roles = [r.model_copy(update={"target_count": args.target_count}) for r in roles]
 store = Store()
 orch = Orchestrator(store, MockLinkedIn(), load_limits(), roles,
                     sleep_fn=time.sleep if args.live_pacing else None)
@@ -66,4 +71,10 @@ for r in roles:
                         c["connected_at"], c["messaged_at"], c["followed_up_at"], c["replied_at"],
                         c["reply_class"], c["needs_human"]])
     print(f"   tracking sheet saved to {out}")
-print(f"\nTotal simulated pacing delay: {orch.simulated_wait / 3600:.1f} hours of waiting avoided")
+
+shared = store.db.execute(
+    "SELECT COUNT(*) FROM (SELECT profile_id FROM candidates "
+    "GROUP BY profile_id HAVING COUNT(DISTINCT role_id) > 1)").fetchone()[0]
+print(f"\nCandidates pooled for more than one role: {shared}  (must be 0)")
+print(push_to_sheet(store, [r.role_id for r in roles]))
+print(f"Total simulated pacing delay: {orch.simulated_wait / 3600:.1f} hours of waiting avoided")

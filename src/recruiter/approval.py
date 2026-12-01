@@ -14,6 +14,7 @@ def _fingerprint(role: RoleConfig) -> str:
         "confidential": role.client_confidential, "method": role.apply_method.value,
         "apply_value": role.apply_value, "language": role.language,
         "summary": role.role_summary, "sender": role.sender_name,
+        "faq": role.faq, "faq_ar": role.faq_ar,
     }
     return hashlib.sha256(json.dumps(payload, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
 

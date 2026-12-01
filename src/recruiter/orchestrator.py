@@ -7,9 +7,9 @@ from recruiter.intake import build_search_profile
 from recruiter.messaging import (NOTE_LIMIT, get_templates, render_connection,
                                  render_followup, render_job)
 from recruiter.models import ApplyMethod, Status
-from recruiter.replies import classify_reply
 from recruiter.safety import human_delay, in_active_window, is_paused
 from recruiter.scoring import rank_candidates
+from recruiter.replies import answer_question, classify_reply
 
 
 class Orchestrator:
@@ -33,7 +33,7 @@ class Orchestrator:
         return (now.date() - datetime.fromisoformat(iso).date()).days
 
     def _msg_left(self, now):
-        return self.limits["daily_messages"] - self.store.count(("job", "followup"),
+        return self.limits["daily_messages"] - self.store.count(("job", "followup", "answer"),
                                                                 now.date().isoformat())
 
     def _invite_left(self, now):
@@ -85,7 +85,8 @@ class Orchestrator:
         s = self.store
         for st in (Status.MESSAGED, Status.FOLLOWED_UP):
             for c in s.by_status(role.role_id, st.value):
-                reply = self.adapter.get_reply(c["profile_id"])
+                pid = c["profile_id"]
+                reply = self.adapter.get_reply(pid)
                 if not reply:
                     continue
                 cls = classify_reply(reply)
@@ -96,11 +97,19 @@ class Orchestrator:
                     new = Status.APPLIED                 # CV received in the chat (simulated)
                 else:
                     new = Status.REPLIED
-                    needs_human = 1 if cls in ("question", "unclear") else 0
-                s.update(role.role_id, c["profile_id"], now, status=new.value, reply_text=reply,
+                    if cls == "question":
+                        answer = answer_question(role, reply, c["name"])
+                        if answer and self._msg_left(now) > 0 and self.adapter.send_message(pid, answer):
+                            s.record(now, role.role_id, pid, "answer", "auto-answered from JD FAQ")
+                            cls = "question_answered"
+                        else:
+                            needs_human = 1              # cannot answer: flag it
+                    elif cls == "unclear":
+                        needs_human = 1
+                s.update(role.role_id, pid, now, status=new.value, reply_text=reply,
                          reply_class=cls, replied_at=now.isoformat(timespec="seconds"),
                          needs_human=needs_human)
-                s.record(now, role.role_id, c["profile_id"], "reply", cls)
+                s.record(now, role.role_id, pid, "reply", cls)
 
     def _handle_acceptances(self, role, now):
         s = self.store

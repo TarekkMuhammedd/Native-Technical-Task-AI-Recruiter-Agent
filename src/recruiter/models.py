@@ -80,4 +80,7 @@ class RoleConfig(BaseModel):
     role_summary: str = ""
     role_summary_ar: str = ""
     sender_name: str = ""
+    faq: dict[str, str] = {}
+    faq_ar: dict[str, str] = {}
     status: RoleStatus = RoleStatus.OPEN
+    

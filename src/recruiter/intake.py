@@ -1,5 +1,6 @@
+import os
 from pathlib import Path
-from recruiter.cache import cached_json
+from recruiter.cache import cached_json, cache_get
 from recruiter.models import RoleConfig, SearchProfile
 
 SYSTEM = Path("prompts/intake_system.md").read_text(encoding="utf-8")
@@ -49,6 +50,12 @@ def _fallback_profile(role: RoleConfig) -> SearchProfile:
 
 
 def build_search_profile(role: RoleConfig) -> SearchProfile:
+    key = f"intake::{role.role_id}"
+    hit = cache_get(key, SearchProfile)
+    if hit:
+        return hit
+    if os.getenv("INTAKE_LLM", "1") == "0":     # simulation mode: no LLM call
+        return _fallback_profile(role)
     prompt = (
         f"JOB DESCRIPTION:\n{role.jd_text}\n\n"
         f"MUST-HAVES: {role.must_haves}\n"
@@ -58,7 +65,6 @@ def build_search_profile(role: RoleConfig) -> SearchProfile:
         f"YEARS: {role.min_years}-{role.max_years}. LOCATIONS: {role.locations}"
     )
     try:
-        return cached_json(prompt, SearchProfile, SYSTEM, key=f"intake::{role.role_id}")
+        return cached_json(prompt, SearchProfile, SYSTEM, key=key)
     except Exception:
-        # LLM down / bad JSON / no API key -> still produce a usable profile
         return _fallback_profile(role)
