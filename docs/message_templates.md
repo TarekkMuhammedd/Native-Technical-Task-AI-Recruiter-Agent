@@ -5,9 +5,9 @@ Examples are rendered for a synthetic candidate: Ali Ibrahim. Connection notes a
 
 ## EN / website
 
-**Connection note** (186 chars):
+**Connection note** (175 chars):
 
-> Hi Ali, I noticed your work as Marketing Specialist at Nestle Egypt. I'm recruiting a Senior Accountant in Cairo for a Native client. Happy to share the application link once we connect.
+> Hi Ali, I noticed your work on an IFRS 16 implementation. I'm recruiting a Senior Accountant in Cairo for a Native client. Happy to share the application link once we connect.
 
 **Job message:**
 
@@ -20,9 +20,9 @@ Examples are rendered for a synthetic candidate: Ali Ibrahim. Connection notes a
 
 ## EN / email
 
-**Connection note** (177 chars):
+**Connection note** (190 chars):
 
-> Hi Ali, I noticed your work at Nestle Egypt. I'm recruiting a Senior Accountant in Cairo for a Native client. Happy to share the details and how to send your CV once we connect.
+> Hi Ali, I noticed your work on an IFRS 16 implementation. I'm recruiting a Senior Accountant in Cairo for a Native client. Happy to share the details and how to send your CV once we connect.
 
 **Job message:**
 
@@ -35,9 +35,9 @@ Examples are rendered for a synthetic candidate: Ali Ibrahim. Connection notes a
 
 ## EN / linkedin_chat
 
-**Connection note** (182 chars):
+**Connection note** (171 chars):
 
-> Hi Ali, I noticed your work as Marketing Specialist at Nestle Egypt. I'm recruiting a Senior Accountant in Cairo for a Native client. Happy to share the details here once we connect.
+> Hi Ali, I noticed your work on an IFRS 16 implementation. I'm recruiting a Senior Accountant in Cairo for a Native client. Happy to share the details here once we connect.
 
 **Job message:**
 

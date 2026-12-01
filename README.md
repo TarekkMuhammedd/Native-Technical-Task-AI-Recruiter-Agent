@@ -52,6 +52,24 @@ Useful options for `run_daily.py`: `--pause-days 2,3` (pause switch), `--status-
 
 Set `GOOGLE_SCRIPT_URL` and `GOOGLE_SCRIPT_SECRET` in `.env` (Apps Script web app), or use a service account (`credentials.json` + `GOOGLE_SHEET_ID`). Without either, CSV files are written to `samples/`.
 
+
+## Run it daily (real clock)
+
+`run_once.py` runs one day of the agent. State lives in `data/recruiter.db`, so separate runs continue where the last one stopped.
+
+```powershell
+python scripts\run_once.py --reset --now "2026-12-06 10:00"   # clean start (a Sunday)
+python scripts\run_once.py --now "2026-12-07 10:00"           # next day, new process
+```
+
+Without `--now` it uses Cairo time and only acts on Sun-Thu, 9:00-18:00. To schedule it on Windows, create the task described in `run_agent.bat`:
+
+```powershell
+schtasks /Create /SC DAILY /TN "NativeRecruiterAgent" /ST 10:00 /TR "\"<full path to>\run_agent.bat\""
+```
+
+Log: `data/agent.log`. Pause or change a role's status from the dashboard (`streamlit run app\dashboard.py`), where the team also approves templates, resolves escalations and marks applications.
+
 ## Project structure
 
 ```
