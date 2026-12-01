@@ -10,7 +10,7 @@ sys.path.insert(0, "src")
 os.environ.setdefault("LLM_REASONS", "0")   # no slow LLM calls in the daily loop
 os.environ.setdefault("INTAKE_LLM", "0")    # intake: cache or code fallback only
 
-from recruiter.adapters.mock import MockLinkedIn
+from recruiter.adapters.factory import get_adapter
 from recruiter.orchestrator import Orchestrator
 from recruiter.roles import load_role
 from recruiter.safety import load_limits, set_paused
@@ -36,7 +36,7 @@ roles = [load_role(p) for p in args.roles]
 if args.target_count:
     roles = [r.model_copy(update={"target_count": args.target_count}) for r in roles]
 store = Store()
-orch = Orchestrator(store, MockLinkedIn(), load_limits(), roles,
+orch = Orchestrator(store, get_adapter(), load_limits(), roles,
                     sleep_fn=time.sleep if args.live_pacing else None)
 
 start = (datetime.fromisoformat(args.start) if args.start else datetime.now()).replace(
