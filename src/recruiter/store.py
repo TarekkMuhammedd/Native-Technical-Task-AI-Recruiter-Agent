@@ -60,6 +60,8 @@ class Store:
         return row["status"] if row else None
 
     def set_role_status(self, role_id, status):
+        if status == "open" and self.is_purged(role_id):
+            raise ValueError("This role was purged and cannot be reopened.")
         self.db.execute(
             "INSERT INTO roles VALUES (?, ?) ON CONFLICT(role_id) DO UPDATE SET status=excluded.status",
             (role_id, status))
@@ -96,6 +98,36 @@ class Store:
     def resolve(self, role_id, pid, now):
         self.update(role_id, pid, now, needs_human=0)
         self.record(now, role_id, pid, "resolved", "handled by team")
+
+
+
+    def is_purged(self, role_id):
+        return self.db.execute("SELECT 1 FROM events WHERE role_id=? AND action='purged'",
+                               (role_id,)).fetchone() is not None
+
+    def purge_preview(self, role_id):
+        c = self.db.execute("SELECT COUNT(*) FROM candidates WHERE role_id=?", (role_id,)).fetchone()[0]
+        e = self.db.execute("SELECT COUNT(*) FROM events WHERE role_id=?", (role_id,)).fetchone()[0]
+        return {"candidates": c, "events": e}
+
+    def purge_role(self, role_id, now, hard=False):
+        """Remove personal data of a FILLED role. Default: blank the personal fields but keep
+        statuses and timestamps (statistics and the no-repeat rule keep working).
+        hard=True deletes the rows. Returns the profile ids that were affected."""
+        if self.get_role_status(role_id) != "filled":
+            raise ValueError("Only a Filled role can be purged.")
+        ids = [r[0] for r in self.db.execute(
+            "SELECT profile_id FROM candidates WHERE role_id=?", (role_id,))]
+        if hard:
+            self.db.execute("DELETE FROM candidates WHERE role_id=?", (role_id,))
+            self.db.execute("DELETE FROM events WHERE role_id=?", (role_id,))
+        else:
+            self.db.execute(
+                "UPDATE candidates SET name='[purged]', headline=NULL, reason=NULL, note=NULL, "
+                "reply_text=NULL WHERE role_id=?", (role_id,))
+        self.db.commit()
+        self.record(now, role_id, None, "purged", "hard" if hard else "personal fields blanked")
+        return ids
 
     def all_candidates(self, role_id):
         return self.db.execute(

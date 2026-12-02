@@ -176,3 +176,28 @@ def test_team_can_mark_applied_and_resolve():
         "SELECT status, needs_human FROM candidates WHERE role_id=? AND profile_id=?",
         (row[0], row[1])).fetchone()
     assert got["status"] == "applied" and got["needs_human"] == 0
+
+
+def test_purge_requires_filled_and_blanks_personal_data():
+    orch, store, roles = build()
+    run(orch, 10)
+    rid = roles[0].role_id
+    with pytest.raises(ValueError):
+        store.purge_role(rid, START)                  # still open: refused
+    before = store.funnel(rid)
+    store.set_role_status(rid, "filled")
+    store.purge_role(rid, START)
+    rows = store.all_candidates(rid)
+    assert rows and all(r["name"] == "[purged]" and r["note"] is None and r["reply_text"] is None for r in rows)
+    assert store.funnel(rid) == before                # statistics survive
+    with pytest.raises(ValueError):
+        store.set_role_status(rid, "open")            # a purged role cannot be reopened
+
+
+def test_hard_purge_deletes_rows():
+    orch, store, roles = build()
+    run(orch, 10)
+    rid = roles[0].role_id
+    store.set_role_status(rid, "filled")
+    store.purge_role(rid, START, hard=True)
+    assert store.count_role(rid) == 0
