@@ -21,7 +21,7 @@ class MockLinkedIn(LinkedInAdapter):
     """Simulated LinkedIn. Stateless: decisions come from a hash of the candidate id,
     so results are identical across separate runs. Optional outbox file for demos."""
 
-    def __init__(self, path: str = "samples/profiles.json", seed: int = 42, outbox_path=None):
+    def __init__(self, path: str = "samples/profiles.json", seed: int = 6, outbox_path=None):
         data = json.loads(Path(path).read_text(encoding="utf-8"))
         self.profiles = [LinkedInProfile(**p) for p in data]
         self.seed = seed

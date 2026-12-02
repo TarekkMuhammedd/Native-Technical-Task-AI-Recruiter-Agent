@@ -1,6 +1,6 @@
 # PLACEHOLDERS: replace from the provider's pricing page before presenting.
-PRICE_IN_PER_M = 0.30      # USD per 1M input tokens
-PRICE_OUT_PER_M = 2.50     # USD per 1M output tokens
+PRICE_IN_PER_M = 0.75      # USD per 1M input tokens (introductory price through 31 Dec 2026; 1.50 from 1 Jan 2027)
+PRICE_OUT_PER_M = 3.75     # USD per 1M output tokens (7.50 from 1 Jan 2027)
 TOOL_MONTHLY_USD = 0.0     # LinkedIn automation tool subscription (fill from vendor page)
 ROLE_CALENDAR_DAYS = 12    # ~6 active days of invites + follow-up window
 
