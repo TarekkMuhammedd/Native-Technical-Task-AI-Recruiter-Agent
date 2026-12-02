@@ -141,6 +141,7 @@ A LinkedIn automation tool, if one is chosen, is a separate monthly subscription
 10. A candidate pooled for one role is never pooled for another (first role wins).
 11. Templates are fixed text with merge fields, by design, so they cannot invent facts.
 12. The LLM is optional; without it the system uses code-built queries and template reasons.
+13. Pending invitations never expire: 10 of the 22 invitations stayed pending for the whole run. A real agent should withdraw invitations after about two weeks and count them as no response.
 
 ## 12. Limitations and next steps
 
