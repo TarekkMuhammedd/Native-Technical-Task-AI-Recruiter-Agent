@@ -113,7 +113,7 @@ Only the fields needed for the role are stored (name, headline, score, status, t
 | State survives restarts | `test_state_survives_restarts` |
 | FAQ answers and escalation | `tests/test_replies.py` |
 
-Result: `<FILL: number of tests passed>` passed.
+Result: 18 passed.
 
 ## 9. Sample run (synthetic data, simulated LinkedIn)
 
