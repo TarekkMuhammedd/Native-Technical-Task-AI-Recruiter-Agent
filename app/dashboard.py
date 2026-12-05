@@ -12,7 +12,7 @@ from recruiter.adapters.mock import MockLinkedIn
 from recruiter.approval import approve, is_approved
 from recruiter.messaging import (NOTE_LIMIT, get_templates, render_connection,
                                  render_followup, render_job)
-from recruiter.roles import load_role
+from recruiter.roles import ROLE_TEMPLATE, load_role, validate_role_text
 from recruiter.safety import is_paused, set_paused
 from recruiter.sheets import push_to_sheet
 from recruiter.store import Store
@@ -40,7 +40,10 @@ if st.sidebar.button("Resume agent" if paused else "Pause agent"):
     set_paused(not paused)
     st.rerun()
 
-role_id = st.sidebar.selectbox("Role", list(roles), format_func=lambda x: roles[x].title)
+if "_pick_next" in st.session_state:          # jump to a role that was just added
+    st.session_state["role_pick"] = st.session_state.pop("_pick_next")
+role_id = st.sidebar.selectbox("Role", list(roles), key="role_pick",
+                               format_func=lambda x: roles[x].title)
 role = roles[role_id]
 options = ["open", "filled", "on_hold"]
 current = store.get_role_status(role_id) or role.status.value
@@ -52,9 +55,9 @@ if new_status != current:
 if st.sidebar.button("Sync to Google Sheet"):
     st.sidebar.info(push_to_sheet(store, list(roles)))
 
-tab1, tab2, tab3, tab4, tab5, tab6 = st.tabs(
+tab1, tab2, tab3, tab4, tab5, tab6, tab7 = st.tabs(
     ["Dashboard", "Candidates", "Replies & applications", "Messages & approval",
-     "Sent messages", "Activity log"])
+     "Add role", "Sent messages", "Activity log"])
 
 # ---------------- dashboard
 with tab1:
@@ -142,8 +145,44 @@ with tab4:
             approve(role)
             st.rerun()
 
-# ---------------- simulated outbox
+# ---------------- add a new role
 with tab5:
+    st.subheader("Add a new role")
+    st.caption("1. Download the template   2. Fill it in   3. Upload it here   "
+               "4. Approve its messages (tab Messages & approval)")
+    st.download_button("Download the role template (YAML)", ROLE_TEMPLATE,
+                       file_name="new_role.yaml", mime="text/yaml")
+    saved = st.session_state.pop("role_saved", None)
+    if saved:
+        st.success(f"Role {saved} saved and selected in the sidebar. "
+                   "Open Messages & approval and approve its messages: nothing is sent before that.")
+    up = st.file_uploader("Upload the filled role file", type=["yaml", "yml"],
+                          key=f"role_upload_{st.session_state.get('upl', 0)}")
+    if up is not None:
+        raw = up.getvalue().decode("utf-8-sig", errors="replace")
+        errors, warnings, new_role = validate_role_text(raw, set(roles))
+        for e in errors:
+            st.error(e)
+        for w in warnings:
+            st.warning(w)
+        if new_role:
+            st.markdown(
+                f"**{new_role.title}** for {'a confidential client' if new_role.client_confidential else new_role.client_name}\n\n"
+                f"- Apply method: {new_role.apply_method.value} ({new_role.apply_value or 'reply in chat'})\n"
+                f"- Target: {new_role.target_count} candidates, {new_role.min_years} to {new_role.max_years} years, "
+                f"{', '.join(new_role.locations) or 'any location'}\n"
+                f"- Language: {new_role.language}; must-haves: {len(new_role.must_haves)}; "
+                f"exclusions: {', '.join(new_role.exclusions) or 'none'}")
+            if st.button("Save role"):
+                Path("config/roles").mkdir(parents=True, exist_ok=True)
+                (Path("config/roles") / f"{new_role.role_id}.yaml").write_text(raw, encoding="utf-8")
+                st.session_state["role_saved"] = new_role.role_id
+                st.session_state["_pick_next"] = new_role.role_id
+                st.session_state["upl"] = st.session_state.get("upl", 0) + 1
+                st.rerun()
+
+# ---------------- simulated outbox
+with tab6:
     outbox = Path("data/mock_outbox.jsonl")
     if not outbox.exists():
         st.info("No messages sent yet.")
@@ -156,7 +195,7 @@ with tab5:
         st.dataframe(df.iloc[::-1], hide_index=True)
 
 # ---------------- audit log
-with tab6:
+with tab7:
     ev = store.db.execute("SELECT ts, role_id, profile_id, action, detail FROM events "
                           "ORDER BY id DESC LIMIT 200").fetchall()
     st.dataframe(pd.DataFrame([dict(e) for e in ev]), hide_index=True)
