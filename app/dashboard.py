@@ -87,18 +87,24 @@ with tab1:
                    f["job_messages"], f["replies"], f["applied"]]},
         index=["1 Pooled", "2 Invited", "3 Accepted", "4 Job message", "5 Replied", "6 Applied"]))
 
-# ---------------- candidates
+# ---------------- candidates and ranked list
 with tab2:
     cands = pd.DataFrame([dict(c) for c in store.all_candidates(role_id)])
     if cands.empty:
         st.info("No candidates yet. Run scripts/run_daily.py or scripts/run_once.py first.")
     else:
+        cands = cands.sort_values(["score", "profile_id"], ascending=[False, True])
+        cands.insert(0, "rank", cands["score"].rank(method="min", ascending=False).astype(int))
+        st.caption("Score = 50 (meets all must-haves) + 15 target employer + 15 CPA/CMA "
+                   "+ 10 ERP + up to 10 skills overlap. Equal scores share a rank.")
         pick = st.multiselect("Filter by status", sorted(cands["status"].unique()))
         view = cands if not pick else cands[cands["status"].isin(pick)]
-        st.dataframe(view[["profile_id", "name", "score", "status", "invited_at", "connected_at",
-                           "messaged_at", "followed_up_at", "replied_at", "reply_class",
-                           "needs_human"]], hide_index=True)
-
+        st.dataframe(
+            view[["rank", "name", "score", "reason", "status", "invited_at", "connected_at",
+                  "messaged_at", "followed_up_at", "replied_at", "reply_class", "needs_human"]],
+            hide_index=True,
+            column_config={"score": st.column_config.ProgressColumn(
+                "Score (0-100)", min_value=0, max_value=100, format="%d")})
 # ---------------- replies, escalations, applications
 with tab3:
     all_c = store.all_candidates(role_id)
